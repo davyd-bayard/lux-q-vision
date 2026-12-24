@@ -1,0 +1,4 @@
+HIT champion 114 Counter({'scene': 92, 'spell bar': 20, 'chat': 2}) median drop 0.702 interface greyed at test only -> Counter({'HIT': 93, 'IDLE': 19, 'MISS': 2})
+HIT minion/monster 100 Counter({'scene': 69, 'spell bar': 31}) median drop 0.62 interface greyed at test only -> Counter({'HIT': 75, 'IDLE': 24, 'MISS': 1})
+MISS 66 Counter({'scene': 45, 'spell bar': 20, 'chat': 1}) median drop 0.551 interface greyed at test only -> Counter({'MISS': 32, 'IDLE': 25, 'HIT': 9})
+all 280 Counter({'scene': 206, 'spell bar': 71, 'chat': 3}) median drop 0.636 interface greyed at test only -> Counter({'HIT': 177, 'IDLE': 68, 'MISS': 35})

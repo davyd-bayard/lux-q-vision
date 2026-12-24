@@ -1,0 +1,53 @@
+{
+ "job": "cv_efficientnet_b0_g1",
+ "model": "efficientnet_b0.ra_in1k",
+ "seed": 1,
+ "finetune": {
+  "recall": {
+   "HIT": 0.5384615384615384,
+   "IDLE": 0.8926380368098159,
+   "MISS": 0.1981981981981982
+  },
+  "balanced_accuracy": 0.5430992578231841,
+  "accuracy_2025_weights": 0.6379976438949114,
+  "macro_f1": 0.5524801835383268,
+  "confusion": [
+   [
+    133,
+    87,
+    27
+   ],
+   [
+    48,
+    582,
+    22
+   ],
+   [
+    44,
+    45,
+    22
+   ]
+  ],
+  "ci95_balanced_accuracy": [
+   0.483,
+   0.606
+  ],
+  "per_fold": [
+   0.5837768728815115,
+   0.5697512240142701,
+   0.49650208110020594
+  ],
+  "cast_auc": 0.6737802737802739,
+  "n_casts": 369,
+  "before_cast": {
+   "n": 374,
+   "idle_share": 0.7941176470588235
+  },
+  "idle_keyframe": {
+   "n": 401,
+   "idle_share": 0.9351620947630923
+  },
+  "skipped_steps": 0
+ },
+ "time_s": 306
+}

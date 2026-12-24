@@ -1,0 +1,558 @@
+{
+ "results": {
+  "split_notebook": {
+   "runs": [
+    {
+     "accuracy": 0.6296296296296297,
+     "macro_f1": 0.55986531986532,
+     "recall": {
+      "HIT": 0.7777777777777778,
+      "IDLE": 0.8181818181818182,
+      "MISS": 0.14285714285714285
+     },
+     "confusion": [
+      [
+       7,
+       0,
+       2
+      ],
+      [
+       1,
+       9,
+       1
+      ],
+      [
+       1,
+       5,
+       1
+      ]
+     ],
+     "seed": 0,
+     "epochs_head": 35,
+     "epochs_ft": 8,
+     "duration_s": 242
+    },
+    {
+     "accuracy": 0.6666666666666666,
+     "macro_f1": 0.6300653594771242,
+     "recall": {
+      "HIT": 0.7777777777777778,
+      "IDLE": 0.8181818181818182,
+      "MISS": 0.2857142857142857
+     },
+     "confusion": [
+      [
+       7,
+       2,
+       0
+      ],
+      [
+       1,
+       9,
+       1
+      ],
+      [
+       0,
+       5,
+       2
+      ]
+     ],
+     "seed": 1,
+     "epochs_head": 17,
+     "epochs_ft": 26,
+     "duration_s": 297
+    },
+    {
+     "accuracy": 0.7037037037037037,
+     "macro_f1": 0.6193732193732193,
+     "recall": {
+      "HIT": 0.8888888888888888,
+      "IDLE": 0.9090909090909091,
+      "MISS": 0.14285714285714285
+     },
+     "confusion": [
+      [
+       8,
+       0,
+       1
+      ],
+      [
+       0,
+       10,
+       1
+      ],
+      [
+       1,
+       5,
+       1
+      ]
+     ],
+     "seed": 2,
+     "epochs_head": 32,
+     "epochs_ft": 8,
+     "duration_s": 233
+    }
+   ],
+   "leak": {
+    "test_with_twin_in_train": 10,
+    "n_test": 27,
+    "median_gap_s_to_train": 10.677842140197754
+   }
+  },
+  "random": {
+   "accuracy": 0.7712177121771218,
+   "macro_f1": 0.7307756017268917,
+   "recall": {
+    "HIT": 0.8735632183908046,
+    "IDLE": 0.8294573643410853,
+    "MISS": 0.4727272727272727
+   },
+   "confusion": [
+    [
+     76,
+     10,
+     1
+    ],
+    [
+     8,
+     107,
+     14
+    ],
+    [
+     8,
+     21,
+     26
+    ]
+   ],
+   "ci95_accuracy": [
+    0.7152665557667934,
+    0.8272058823529411
+   ],
+   "folds": [
+    {
+     "fold": 0,
+     "n_test": 55,
+     "accuracy": 0.6545454545454545,
+     "epochs_head": 17,
+     "epochs_ft": 8,
+     "duration_s": 148
+    },
+    {
+     "fold": 1,
+     "n_test": 54,
+     "accuracy": 0.8148148148148148,
+     "epochs_head": 38,
+     "epochs_ft": 32,
+     "duration_s": 405
+    },
+    {
+     "fold": 2,
+     "n_test": 54,
+     "accuracy": 0.7222222222222222,
+     "epochs_head": 16,
+     "epochs_ft": 20,
+     "duration_s": 225
+    },
+    {
+     "fold": 3,
+     "n_test": 54,
+     "accuracy": 0.8703703703703703,
+     "epochs_head": 48,
+     "epochs_ft": 85,
+     "duration_s": 803
+    },
+    {
+     "fold": 4,
+     "n_test": 54,
+     "accuracy": 0.7962962962962963,
+     "epochs_head": 29,
+     "epochs_ft": 8,
+     "duration_s": 202
+    }
+   ],
+   "errors": [
+    "HIT/lux_hit_00005.png -> IDLE",
+    "HIT/lux_hit_00006.png -> IDLE",
+    "HIT/lux_hit_00007.png -> IDLE",
+    "HIT/lux_hit_00041.png -> IDLE",
+    "HIT/lux_hit_00045.png -> IDLE",
+    "HIT/lux_hit_00048.png -> IDLE",
+    "HIT/lux_hit_00055.png -> IDLE",
+    "HIT/lux_hit_00059.png -> IDLE",
+    "HIT/lux_hit_00074.png -> MISS",
+    "HIT/lux_hit_00080.png -> IDLE",
+    "HIT/lux_hit_00083.png -> IDLE",
+    "IDLE/lux_idle_00008.png -> MISS",
+    "IDLE/lux_idle_00009.png -> HIT",
+    "IDLE/lux_idle_00027.png -> MISS",
+    "IDLE/lux_idle_00052.png -> MISS",
+    "IDLE/lux_idle_00053.png -> MISS",
+    "IDLE/lux_idle_00057.png -> MISS",
+    "IDLE/lux_idle_00064.png -> HIT",
+    "IDLE/lux_idle_00075.png -> MISS",
+    "IDLE/lux_idle_00076.png -> MISS",
+    "IDLE/lux_idle_00079.png -> HIT",
+    "IDLE/lux_idle_00083.png -> HIT",
+    "IDLE/lux_idle_00099.png -> MISS",
+    "IDLE/lux_idle_00100.png -> MISS",
+    "IDLE/lux_idle_00104.png -> HIT",
+    "IDLE/lux_idle_00106.png -> MISS",
+    "IDLE/lux_idle_00107.png -> MISS",
+    "IDLE/lux_idle_00110.png -> MISS",
+    "IDLE/lux_idle_00112.png -> MISS",
+    "IDLE/lux_idle_00117.png -> HIT",
+    "IDLE/lux_idle_00118.png -> HIT",
+    "IDLE/lux_idle_00122.png -> MISS",
+    "IDLE/lux_idle_00126.png -> HIT",
+    "MISS/lux_miss_00001.png -> IDLE",
+    "MISS/lux_miss_00003.png -> HIT",
+    "MISS/lux_miss_00004.png -> HIT",
+    "MISS/lux_miss_00005.png -> HIT",
+    "MISS/lux_miss_00014.png -> IDLE",
+    "MISS/lux_miss_00016.png -> IDLE",
+    "MISS/lux_miss_00017.png -> IDLE",
+    "MISS/lux_miss_00018.png -> IDLE",
+    "MISS/lux_miss_00019.png -> IDLE",
+    "MISS/lux_miss_00020.png -> IDLE",
+    "MISS/lux_miss_00021.png -> IDLE",
+    "MISS/lux_miss_00022.png -> IDLE",
+    "MISS/lux_miss_00023.png -> IDLE",
+    "MISS/lux_miss_00024.png -> IDLE",
+    "MISS/lux_miss_00025.png -> IDLE",
+    "MISS/lux_miss_00026.png -> IDLE",
+    "MISS/lux_miss_00030.png -> IDLE",
+    "MISS/lux_miss_00032.png -> IDLE",
+    "MISS/lux_miss_00034.png -> IDLE",
+    "MISS/lux_miss_00035.png -> HIT",
+    "MISS/lux_miss_00036.png -> HIT",
+    "MISS/lux_miss_00038.png -> HIT",
+    "MISS/lux_miss_00039.png -> HIT",
+    "MISS/lux_miss_00040.png -> HIT",
+    "MISS/lux_miss_00041.png -> IDLE",
+    "MISS/lux_miss_00045.png -> IDLE",
+    "MISS/lux_miss_00048.png -> IDLE",
+    "MISS/lux_miss_00054.png -> IDLE",
+    "MISS/lux_miss_00055.png -> IDLE"
+   ]
+  },
+  "bursts": {
+   "accuracy": 0.7121771217712177,
+   "macro_f1": 0.6764810300068763,
+   "recall": {
+    "HIT": 0.9080459770114943,
+    "IDLE": 0.689922480620155,
+    "MISS": 0.45454545454545453
+   },
+   "confusion": [
+    [
+     79,
+     6,
+     2
+    ],
+    [
+     9,
+     89,
+     31
+    ],
+    [
+     8,
+     22,
+     25
+    ]
+   ],
+   "ci95_accuracy": [
+    0.6420175387653174,
+    0.7777889784946236
+   ],
+   "folds": [
+    {
+     "fold": 0,
+     "n_test": 62,
+     "accuracy": 0.6935483870967742,
+     "epochs_head": 37,
+     "epochs_ft": 8,
+     "duration_s": 229
+    },
+    {
+     "fold": 1,
+     "n_test": 47,
+     "accuracy": 0.7659574468085106,
+     "epochs_head": 21,
+     "epochs_ft": 12,
+     "duration_s": 198
+    },
+    {
+     "fold": 2,
+     "n_test": 54,
+     "accuracy": 0.5925925925925926,
+     "epochs_head": 21,
+     "epochs_ft": 50,
+     "duration_s": 452
+    },
+    {
+     "fold": 3,
+     "n_test": 50,
+     "accuracy": 0.8,
+     "epochs_head": 19,
+     "epochs_ft": 140,
+     "duration_s": 1068
+    },
+    {
+     "fold": 4,
+     "n_test": 58,
+     "accuracy": 0.7241379310344828,
+     "epochs_head": 34,
+     "epochs_ft": 15,
+     "duration_s": 272
+    }
+   ],
+   "errors": [
+    "HIT/lux_hit_00001.png -> IDLE",
+    "HIT/lux_hit_00005.png -> IDLE",
+    "HIT/lux_hit_00007.png -> MISS",
+    "HIT/lux_hit_00013.png -> IDLE",
+    "HIT/lux_hit_00017.png -> IDLE",
+    "HIT/lux_hit_00045.png -> IDLE",
+    "HIT/lux_hit_00048.png -> IDLE",
+    "HIT/lux_hit_00074.png -> MISS",
+    "IDLE/lux_idle_00005.png -> HIT",
+    "IDLE/lux_idle_00012.png -> HIT",
+    "IDLE/lux_idle_00018.png -> MISS",
+    "IDLE/lux_idle_00019.png -> MISS",
+    "IDLE/lux_idle_00035.png -> HIT",
+    "IDLE/lux_idle_00038.png -> MISS",
+    "IDLE/lux_idle_00039.png -> HIT",
+    "IDLE/lux_idle_00052.png -> HIT",
+    "IDLE/lux_idle_00053.png -> MISS",
+    "IDLE/lux_idle_00056.png -> MISS",
+    "IDLE/lux_idle_00057.png -> MISS",
+    "IDLE/lux_idle_00073.png -> MISS",
+    "IDLE/lux_idle_00075.png -> MISS",
+    "IDLE/lux_idle_00077.png -> MISS",
+    "IDLE/lux_idle_00078.png -> MISS",
+    "IDLE/lux_idle_00079.png -> HIT",
+    "IDLE/lux_idle_00084.png -> HIT",
+    "IDLE/lux_idle_00087.png -> MISS",
+    "IDLE/lux_idle_00090.png -> MISS",
+    "IDLE/lux_idle_00091.png -> MISS",
+    "IDLE/lux_idle_00092.png -> MISS",
+    "IDLE/lux_idle_00093.png -> MISS",
+    "IDLE/lux_idle_00094.png -> MISS",
+    "IDLE/lux_idle_00095.png -> MISS",
+    "IDLE/lux_idle_00100.png -> MISS",
+    "IDLE/lux_idle_00104.png -> HIT",
+    "IDLE/lux_idle_00105.png -> MISS",
+    "IDLE/lux_idle_00106.png -> MISS",
+    "IDLE/lux_idle_00107.png -> MISS",
+    "IDLE/lux_idle_00108.png -> MISS",
+    "IDLE/lux_idle_00109.png -> MISS",
+    "IDLE/lux_idle_00110.png -> HIT",
+    "IDLE/lux_idle_00111.png -> MISS",
+    "IDLE/lux_idle_00112.png -> MISS",
+    "IDLE/lux_idle_00113.png -> MISS",
+    "IDLE/lux_idle_00116.png -> MISS",
+    "IDLE/lux_idle_00117.png -> MISS",
+    "IDLE/lux_idle_00118.png -> MISS",
+    "IDLE/lux_idle_00122.png -> MISS",
+    "IDLE/lux_idle_00126.png -> MISS",
+    "MISS/lux_miss_00001.png -> IDLE",
+    "MISS/lux_miss_00003.png -> HIT",
+    "MISS/lux_miss_00014.png -> IDLE",
+    "MISS/lux_miss_00016.png -> IDLE",
+    "MISS/lux_miss_00017.png -> IDLE",
+    "MISS/lux_miss_00018.png -> IDLE",
+    "MISS/lux_miss_00019.png -> IDLE",
+    "MISS/lux_miss_00020.png -> IDLE",
+    "MISS/lux_miss_00021.png -> IDLE",
+    "MISS/lux_miss_00022.png -> IDLE",
+    "MISS/lux_miss_00023.png -> IDLE",
+    "MISS/lux_miss_00024.png -> HIT",
+    "MISS/lux_miss_00025.png -> IDLE",
+    "MISS/lux_miss_00026.png -> IDLE",
+    "MISS/lux_miss_00027.png -> IDLE",
+    "MISS/lux_miss_00029.png -> IDLE",
+    "MISS/lux_miss_00035.png -> HIT",
+    "MISS/lux_miss_00036.png -> HIT",
+    "MISS/lux_miss_00038.png -> HIT",
+    "MISS/lux_miss_00039.png -> HIT",
+    "MISS/lux_miss_00040.png -> HIT",
+    "MISS/lux_miss_00041.png -> IDLE",
+    "MISS/lux_miss_00045.png -> IDLE",
+    "MISS/lux_miss_00047.png -> IDLE",
+    "MISS/lux_miss_00048.png -> HIT",
+    "MISS/lux_miss_00050.png -> IDLE",
+    "MISS/lux_miss_00051.png -> IDLE",
+    "MISS/lux_miss_00052.png -> IDLE",
+    "MISS/lux_miss_00053.png -> IDLE",
+    "MISS/lux_miss_00055.png -> IDLE"
+   ]
+  },
+  "blocks": {
+   "accuracy": 0.6568265682656826,
+   "macro_f1": 0.6026122926065448,
+   "recall": {
+    "HIT": 0.8160919540229885,
+    "IDLE": 0.7054263565891473,
+    "MISS": 0.2909090909090909
+   },
+   "confusion": [
+    [
+     71,
+     14,
+     2
+    ],
+    [
+     24,
+     91,
+     14
+    ],
+    [
+     4,
+     35,
+     16
+    ]
+   ],
+   "ci95_accuracy": [
+    0.5888459009927027,
+    0.7218045112781954
+   ],
+   "folds": [
+    {
+     "fold": 0,
+     "n_test": 55,
+     "accuracy": 0.5818181818181818,
+     "epochs_head": 25,
+     "epochs_ft": 8,
+     "duration_s": 188
+    },
+    {
+     "fold": 1,
+     "n_test": 54,
+     "accuracy": 0.8148148148148148,
+     "epochs_head": 23,
+     "epochs_ft": 8,
+     "duration_s": 177
+    },
+    {
+     "fold": 2,
+     "n_test": 54,
+     "accuracy": 0.7037037037037037,
+     "epochs_head": 22,
+     "epochs_ft": 9,
+     "duration_s": 179
+    },
+    {
+     "fold": 3,
+     "n_test": 55,
+     "accuracy": 0.6181818181818182,
+     "epochs_head": 27,
+     "epochs_ft": 17,
+     "duration_s": 256
+    },
+    {
+     "fold": 4,
+     "n_test": 53,
+     "accuracy": 0.5660377358490566,
+     "epochs_head": 35,
+     "epochs_ft": 10,
+     "duration_s": 274
+    }
+   ],
+   "errors": [
+    "HIT/lux_hit_00005.png -> IDLE",
+    "HIT/lux_hit_00013.png -> MISS",
+    "HIT/lux_hit_00041.png -> IDLE",
+    "HIT/lux_hit_00045.png -> IDLE",
+    "HIT/lux_hit_00046.png -> IDLE",
+    "HIT/lux_hit_00048.png -> IDLE",
+    "HIT/lux_hit_00052.png -> IDLE",
+    "HIT/lux_hit_00055.png -> IDLE",
+    "HIT/lux_hit_00059.png -> IDLE",
+    "HIT/lux_hit_00064.png -> IDLE",
+    "HIT/lux_hit_00065.png -> IDLE",
+    "HIT/lux_hit_00066.png -> IDLE",
+    "HIT/lux_hit_00067.png -> IDLE",
+    "HIT/lux_hit_00068.png -> IDLE",
+    "HIT/lux_hit_00074.png -> MISS",
+    "HIT/lux_hit_00083.png -> IDLE",
+    "IDLE/lux_idle_00001.png -> HIT",
+    "IDLE/lux_idle_00002.png -> HIT",
+    "IDLE/lux_idle_00004.png -> HIT",
+    "IDLE/lux_idle_00005.png -> HIT",
+    "IDLE/lux_idle_00006.png -> HIT",
+    "IDLE/lux_idle_00007.png -> HIT",
+    "IDLE/lux_idle_00008.png -> HIT",
+    "IDLE/lux_idle_00009.png -> HIT",
+    "IDLE/lux_idle_00010.png -> HIT",
+    "IDLE/lux_idle_00011.png -> HIT",
+    "IDLE/lux_idle_00012.png -> HIT",
+    "IDLE/lux_idle_00014.png -> HIT",
+    "IDLE/lux_idle_00017.png -> HIT",
+    "IDLE/lux_idle_00020.png -> HIT",
+    "IDLE/lux_idle_00028.png -> HIT",
+    "IDLE/lux_idle_00034.png -> MISS",
+    "IDLE/lux_idle_00035.png -> HIT",
+    "IDLE/lux_idle_00036.png -> MISS",
+    "IDLE/lux_idle_00037.png -> MISS",
+    "IDLE/lux_idle_00038.png -> MISS",
+    "IDLE/lux_idle_00039.png -> HIT",
+    "IDLE/lux_idle_00042.png -> MISS",
+    "IDLE/lux_idle_00044.png -> MISS",
+    "IDLE/lux_idle_00045.png -> HIT",
+    "IDLE/lux_idle_00046.png -> HIT",
+    "IDLE/lux_idle_00052.png -> MISS",
+    "IDLE/lux_idle_00053.png -> HIT",
+    "IDLE/lux_idle_00062.png -> HIT",
+    "IDLE/lux_idle_00094.png -> MISS",
+    "IDLE/lux_idle_00100.png -> MISS",
+    "IDLE/lux_idle_00108.png -> MISS",
+    "IDLE/lux_idle_00109.png -> HIT",
+    "IDLE/lux_idle_00110.png -> HIT",
+    "IDLE/lux_idle_00111.png -> MISS",
+    "IDLE/lux_idle_00112.png -> MISS",
+    "IDLE/lux_idle_00113.png -> MISS",
+    "IDLE/lux_idle_00125.png -> MISS",
+    "IDLE/lux_idle_00126.png -> HIT",
+    "MISS/lux_miss_00001.png -> IDLE",
+    "MISS/lux_miss_00002.png -> IDLE",
+    "MISS/lux_miss_00003.png -> IDLE",
+    "MISS/lux_miss_00004.png -> HIT",
+    "MISS/lux_miss_00015.png -> IDLE",
+    "MISS/lux_miss_00016.png -> IDLE",
+    "MISS/lux_miss_00017.png -> IDLE",
+    "MISS/lux_miss_00018.png -> IDLE",
+    "MISS/lux_miss_00019.png -> IDLE",
+    "MISS/lux_miss_00020.png -> IDLE",
+    "MISS/lux_miss_00021.png -> IDLE",
+    "MISS/lux_miss_00022.png -> IDLE",
+    "MISS/lux_miss_00023.png -> IDLE",
+    "MISS/lux_miss_00024.png -> IDLE",
+    "MISS/lux_miss_00025.png -> IDLE",
+    "MISS/lux_miss_00026.png -> IDLE",
+    "MISS/lux_miss_00027.png -> IDLE",
+    "MISS/lux_miss_00028.png -> IDLE",
+    "MISS/lux_miss_00029.png -> IDLE",
+    "MISS/lux_miss_00030.png -> IDLE",
+    "MISS/lux_miss_00031.png -> IDLE",
+    "MISS/lux_miss_00032.png -> IDLE",
+    "MISS/lux_miss_00033.png -> IDLE",
+    "MISS/lux_miss_00034.png -> IDLE",
+    "MISS/lux_miss_00036.png -> IDLE",
+    "MISS/lux_miss_00038.png -> HIT",
+    "MISS/lux_miss_00039.png -> HIT",
+    "MISS/lux_miss_00041.png -> IDLE",
+    "MISS/lux_miss_00045.png -> IDLE",
+    "MISS/lux_miss_00046.png -> IDLE",
+    "MISS/lux_miss_00047.png -> IDLE",
+    "MISS/lux_miss_00048.png -> IDLE",
+    "MISS/lux_miss_00049.png -> HIT",
+    "MISS/lux_miss_00050.png -> IDLE",
+    "MISS/lux_miss_00051.png -> IDLE",
+    "MISS/lux_miss_00052.png -> IDLE",
+    "MISS/lux_miss_00053.png -> IDLE",
+    "MISS/lux_miss_00054.png -> IDLE",
+    "MISS/lux_miss_00055.png -> IDLE"
+   ]
+  }
+ }
+}

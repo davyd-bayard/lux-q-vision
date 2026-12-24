@@ -1,0 +1,1108 @@
+{
+ "model": "efficientnet_b0.ra_in1k",
+ "mean_shift_rgb_jpeg_minus_raw": [
+  1.5,
+  1.84,
+  -0.81
+ ],
+ "all": {
+  "n": 120,
+  "called_idle_raw_route": 15,
+  "called_idle_jpeg_route": 115,
+  "called_idle_opposite_shift": 0
+ },
+ "HIT": {
+  "n": 72,
+  "called_idle_raw_route": 10,
+  "called_idle_jpeg_route": 69,
+  "called_idle_opposite_shift": 0
+ },
+ "MISS": {
+  "n": 48,
+  "called_idle_raw_route": 5,
+  "called_idle_jpeg_route": 46,
+  "called_idle_opposite_shift": 0
+ },
+ "rows": [
+  {
+   "game": "p01",
+   "clip": "q003.mp4",
+   "t": 3.9,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p01",
+   "clip": "q004.mp4",
+   "t": 1.933,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p01",
+   "clip": "q006.mp4",
+   "t": 2.9,
+   "truth": "HIT",
+   "raw_route": "MISS",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p01",
+   "clip": "q011.mp4",
+   "t": 3.6,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p01",
+   "clip": "q026.mp4",
+   "t": 2.933,
+   "truth": "HIT",
+   "raw_route": "IDLE",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p01",
+   "clip": "q031.mp4",
+   "t": 2.633,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p01",
+   "clip": "q034.mp4",
+   "t": 3.333,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p01",
+   "clip": "q037.mp4",
+   "t": 1.8,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p01",
+   "clip": "q049.mp4",
+   "t": 3.033,
+   "truth": "HIT",
+   "raw_route": "IDLE",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p01",
+   "clip": "q055.mp4",
+   "t": 3.1,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p01",
+   "clip": "q058.mp4",
+   "t": 3.733,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p04",
+   "clip": "q001.mp4",
+   "t": 3.367,
+   "truth": "HIT",
+   "raw_route": "IDLE",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p04",
+   "clip": "q003.mp4",
+   "t": 2.533,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p04",
+   "clip": "q004.mp4",
+   "t": 3.967,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p04",
+   "clip": "q007.mp4",
+   "t": 3.133,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p04",
+   "clip": "q010.mp4",
+   "t": 2.833,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p04",
+   "clip": "q016.mp4",
+   "t": 3.367,
+   "truth": "HIT",
+   "raw_route": "IDLE",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p04",
+   "clip": "q022.mp4",
+   "t": 2.933,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p04",
+   "clip": "q023.mp4",
+   "t": 2.933,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p07",
+   "clip": "q003.mp4",
+   "t": 1.867,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p07",
+   "clip": "q007.mp4",
+   "t": 3.467,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p07",
+   "clip": "q016.mp4",
+   "t": 2.2,
+   "truth": "HIT",
+   "raw_route": "IDLE",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p07",
+   "clip": "q022.mp4",
+   "t": 2.467,
+   "truth": "HIT",
+   "raw_route": "IDLE",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p07",
+   "clip": "q035.mp4",
+   "t": 2.833,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p01",
+   "clip": "q025.mp4",
+   "t": 3.233,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p01",
+   "clip": "q048.mp4",
+   "t": 3.567,
+   "truth": "MISS",
+   "raw_route": "MISS",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p01",
+   "clip": "q056.mp4",
+   "t": 3.267,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p01",
+   "clip": "q062.mp4",
+   "t": 2.0,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p04",
+   "clip": "q006.mp4",
+   "t": 2.733,
+   "truth": "MISS",
+   "raw_route": "IDLE",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p04",
+   "clip": "q029.mp4",
+   "t": 3.3,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p04",
+   "clip": "q032.mp4",
+   "t": 3.9,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p07",
+   "clip": "q001.mp4",
+   "t": 2.767,
+   "truth": "MISS",
+   "raw_route": "MISS",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p07",
+   "clip": "q002.mp4",
+   "t": 3.233,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p07",
+   "clip": "q004.mp4",
+   "t": 2.667,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p07",
+   "clip": "q009.mp4",
+   "t": 2.833,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p07",
+   "clip": "q012.mp4",
+   "t": 2.867,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p07",
+   "clip": "q014.mp4",
+   "t": 3.033,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p07",
+   "clip": "q018.mp4",
+   "t": 2.933,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p07",
+   "clip": "q020.mp4",
+   "t": 3.267,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p07",
+   "clip": "q033.mp4",
+   "t": 3.967,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p02",
+   "clip": "q005.mp4",
+   "t": 1.8,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p02",
+   "clip": "q007.mp4",
+   "t": 2.0,
+   "truth": "HIT",
+   "raw_route": "MISS",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p02",
+   "clip": "q014.mp4",
+   "t": 2.233,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p05",
+   "clip": "q004.mp4",
+   "t": 3.067,
+   "truth": "HIT",
+   "raw_route": "MISS",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p05",
+   "clip": "q005.mp4",
+   "t": 2.033,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p05",
+   "clip": "q007.mp4",
+   "t": 3.767,
+   "truth": "HIT",
+   "raw_route": "IDLE",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p05",
+   "clip": "q011.mp4",
+   "t": 3.367,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p05",
+   "clip": "q013.mp4",
+   "t": 3.1,
+   "truth": "HIT",
+   "raw_route": "MISS",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p05",
+   "clip": "q015.mp4",
+   "t": 2.4,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p05",
+   "clip": "q019.mp4",
+   "t": 1.767,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p05",
+   "clip": "q020.mp4",
+   "t": 3.367,
+   "truth": "HIT",
+   "raw_route": "MISS",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p05",
+   "clip": "q021.mp4",
+   "t": 2.667,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p05",
+   "clip": "q026.mp4",
+   "t": 2.367,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p08",
+   "clip": "q003.mp4",
+   "t": 2.2,
+   "truth": "HIT",
+   "raw_route": "MISS",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p08",
+   "clip": "q008.mp4",
+   "t": 3.233,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p08",
+   "clip": "q010.mp4",
+   "t": 3.933,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p08",
+   "clip": "q012.mp4",
+   "t": 2.233,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p08",
+   "clip": "q015.mp4",
+   "t": 2.933,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p08",
+   "clip": "q019.mp4",
+   "t": 2.967,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p08",
+   "clip": "q021.mp4",
+   "t": 3.167,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p08",
+   "clip": "q027.mp4",
+   "t": 2.367,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p08",
+   "clip": "q028.mp4",
+   "t": 2.1,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p08",
+   "clip": "q030.mp4",
+   "t": 2.833,
+   "truth": "HIT",
+   "raw_route": "MISS",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p08",
+   "clip": "q032.mp4",
+   "t": 2.8,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p02",
+   "clip": "q004.mp4",
+   "t": 3.633,
+   "truth": "MISS",
+   "raw_route": "MISS",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p02",
+   "clip": "q011.mp4",
+   "t": 2.033,
+   "truth": "MISS",
+   "raw_route": "MISS",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p05",
+   "clip": "q002.mp4",
+   "t": 3.033,
+   "truth": "MISS",
+   "raw_route": "MISS",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p05",
+   "clip": "q008.mp4",
+   "t": 2.033,
+   "truth": "MISS",
+   "raw_route": "MISS",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p05",
+   "clip": "q016.mp4",
+   "t": 2.767,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p05",
+   "clip": "q031.mp4",
+   "t": 3.467,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p05",
+   "clip": "q032.mp4",
+   "t": 3.7,
+   "truth": "MISS",
+   "raw_route": "MISS",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p05",
+   "clip": "q034.mp4",
+   "t": 3.567,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p05",
+   "clip": "q035.mp4",
+   "t": 3.4,
+   "truth": "MISS",
+   "raw_route": "MISS",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p05",
+   "clip": "q036.mp4",
+   "t": 2.967,
+   "truth": "MISS",
+   "raw_route": "MISS",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p08",
+   "clip": "q022.mp4",
+   "t": 3.6,
+   "truth": "MISS",
+   "raw_route": "IDLE",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p08",
+   "clip": "q025.mp4",
+   "t": 1.8,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p08",
+   "clip": "q031.mp4",
+   "t": 1.767,
+   "truth": "MISS",
+   "raw_route": "MISS",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p08",
+   "clip": "q033.mp4",
+   "t": 1.9,
+   "truth": "MISS",
+   "raw_route": "IDLE",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p08",
+   "clip": "q041.mp4",
+   "t": 2.4,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "HIT",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p08",
+   "clip": "q046.mp4",
+   "t": 2.767,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "HIT",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p03",
+   "clip": "q004.mp4",
+   "t": 3.767,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p03",
+   "clip": "q012.mp4",
+   "t": 2.267,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p03",
+   "clip": "q019.mp4",
+   "t": 3.433,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p03",
+   "clip": "q022.mp4",
+   "t": 3.333,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "HIT",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p03",
+   "clip": "q028.mp4",
+   "t": 3.967,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p03",
+   "clip": "q032.mp4",
+   "t": 2.567,
+   "truth": "HIT",
+   "raw_route": "IDLE",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p03",
+   "clip": "q041.mp4",
+   "t": 2.433,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p03",
+   "clip": "q054.mp4",
+   "t": 2.6,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p03",
+   "clip": "q062.mp4",
+   "t": 3.433,
+   "truth": "HIT",
+   "raw_route": "MISS",
+   "jpeg_route": "MISS",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p03",
+   "clip": "q064.mp4",
+   "t": 2.267,
+   "truth": "HIT",
+   "raw_route": "MISS",
+   "jpeg_route": "MISS",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p03",
+   "clip": "q065.mp4",
+   "t": 3.0,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p06",
+   "clip": "q010.mp4",
+   "t": 4.1,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p06",
+   "clip": "q016.mp4",
+   "t": 2.067,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p06",
+   "clip": "q017.mp4",
+   "t": 2.567,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p09",
+   "clip": "q001.mp4",
+   "t": 4.3,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p09",
+   "clip": "q012.mp4",
+   "t": 3.233,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p09",
+   "clip": "q018.mp4",
+   "t": 2.433,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p09",
+   "clip": "q022.mp4",
+   "t": 3.233,
+   "truth": "HIT",
+   "raw_route": "MISS",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p09",
+   "clip": "q023.mp4",
+   "t": 2.467,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p09",
+   "clip": "q026.mp4",
+   "t": 2.267,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p09",
+   "clip": "q031.mp4",
+   "t": 1.967,
+   "truth": "HIT",
+   "raw_route": "IDLE",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p09",
+   "clip": "q055.mp4",
+   "t": 2.867,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p09",
+   "clip": "q057.mp4",
+   "t": 3.833,
+   "truth": "HIT",
+   "raw_route": "IDLE",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p09",
+   "clip": "q064.mp4",
+   "t": 2.767,
+   "truth": "HIT",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p03",
+   "clip": "q003.mp4",
+   "t": 2.133,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p03",
+   "clip": "q023.mp4",
+   "t": 2.533,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p03",
+   "clip": "q033.mp4",
+   "t": 2.933,
+   "truth": "MISS",
+   "raw_route": "IDLE",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p03",
+   "clip": "q048.mp4",
+   "t": 3.2,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p03",
+   "clip": "q060.mp4",
+   "t": 1.8,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p06",
+   "clip": "q008.mp4",
+   "t": 1.8,
+   "truth": "MISS",
+   "raw_route": "IDLE",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p06",
+   "clip": "q011.mp4",
+   "t": 3.133,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p06",
+   "clip": "q023.mp4",
+   "t": 3.567,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p06",
+   "clip": "q042.mp4",
+   "t": 1.8,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p06",
+   "clip": "q043.mp4",
+   "t": 3.2,
+   "truth": "MISS",
+   "raw_route": "MISS",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p09",
+   "clip": "q005.mp4",
+   "t": 4.833,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "MISS"
+  },
+  {
+   "game": "p09",
+   "clip": "q019.mp4",
+   "t": 3.167,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p09",
+   "clip": "q021.mp4",
+   "t": 3.2,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p09",
+   "clip": "q037.mp4",
+   "t": 2.4,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p09",
+   "clip": "q052.mp4",
+   "t": 3.467,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  },
+  {
+   "game": "p09",
+   "clip": "q054.mp4",
+   "t": 2.7,
+   "truth": "MISS",
+   "raw_route": "HIT",
+   "jpeg_route": "IDLE",
+   "opposite_shift": "HIT"
+  }
+ ]
+}

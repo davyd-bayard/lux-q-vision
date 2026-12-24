@@ -1,0 +1,53 @@
+{
+ "job": "cv_convnext_tiny_g1",
+ "model": "convnext_tiny.in12k_ft_in1k",
+ "seed": 1,
+ "finetune": {
+  "recall": {
+   "HIT": 0.6842105263157895,
+   "IDLE": 0.8911042944785276,
+   "MISS": 0.5675675675675675
+  },
+  "balanced_accuracy": 0.7142941294539615,
+  "accuracy_2025_weights": 0.759022088536605,
+  "macro_f1": 0.716961317797362,
+  "confusion": [
+   [
+    169,
+    59,
+    19
+   ],
+   [
+    33,
+    581,
+    38
+   ],
+   [
+    15,
+    33,
+    63
+   ]
+  ],
+  "ci95_balanced_accuracy": [
+   0.624,
+   0.806
+  ],
+  "per_fold": [
+   0.7774257536932834,
+   0.6420498048612922,
+   0.7040688340187781
+  ],
+  "cast_auc": 0.8713583713583714,
+  "n_casts": 369,
+  "before_cast": {
+   "n": 374,
+   "idle_share": 0.7967914438502673
+  },
+  "idle_keyframe": {
+   "n": 401,
+   "idle_share": 0.9201995012468828
+  },
+  "skipped_steps": 0
+ },
+ "time_s": 682
+}

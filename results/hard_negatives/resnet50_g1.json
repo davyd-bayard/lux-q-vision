@@ -1,0 +1,53 @@
+{
+ "job": "hard_resnet50_g1",
+ "model": "resnet50.a1_in1k",
+ "seed": 1,
+ "finetune": {
+  "recall": {
+   "HIT": 0.8502024291497976,
+   "IDLE": 0.9877300613496932,
+   "MISS": 0.4594594594594595
+  },
+  "balanced_accuracy": 0.7657973166529835,
+  "accuracy_2025_weights": 0.8363655332856571,
+  "macro_f1": 0.7700193742129228,
+  "confusion": [
+   [
+    210,
+    3,
+    34
+   ],
+   [
+    4,
+    644,
+    4
+   ],
+   [
+    57,
+    3,
+    51
+   ]
+  ],
+  "ci95_balanced_accuracy": [
+   0.72,
+   0.811
+  ],
+  "per_fold": [
+   0.758252859115858,
+   0.7629613074914227,
+   0.7731858563085131
+  ],
+  "cast_auc": 0.8064935064935065,
+  "n_casts": 369,
+  "before_cast": {
+   "n": 374,
+   "idle_share": 1.0
+  },
+  "idle_keyframe": {
+   "n": 401,
+   "idle_share": 0.9950124688279302
+  },
+  "skipped_steps": 0
+ },
+ "time_s": 557
+}

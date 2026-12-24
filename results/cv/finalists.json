@@ -1,0 +1,12 @@
+{
+ "top3_seed0": [
+  "regnety_016.tv2_in1k",
+  "resnet50.a1_in1k",
+  "convnext_tiny.in12k_ft_in1k"
+ ],
+ "order_3_seeds": [
+  "regnety_016.tv2_in1k",
+  "resnet50.a1_in1k",
+  "convnext_tiny.in12k_ft_in1k"
+ ]
+}

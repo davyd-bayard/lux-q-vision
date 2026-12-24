@@ -1,0 +1,8 @@
+{
+ "job": "final_efficientnet_b0_g0",
+ "model": "efficientnet_b0.ra_in1k",
+ "seed": 0,
+ "n_train": 1843,
+ "skipped_steps": 0,
+ "time_s": 148
+}

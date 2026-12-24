@@ -1,0 +1,8 @@
+{
+ "job": "final_resnet50_g2",
+ "model": "resnet50.a1_in1k",
+ "seed": 2,
+ "n_train": 1843,
+ "skipped_steps": 0,
+ "time_s": 202
+}

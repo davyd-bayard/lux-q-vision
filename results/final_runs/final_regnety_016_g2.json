@@ -1,0 +1,8 @@
+{
+ "job": "final_regnety_016_g2",
+ "model": "regnety_016.tv2_in1k",
+ "seed": 2,
+ "n_train": 1843,
+ "skipped_steps": 0,
+ "time_s": 285
+}

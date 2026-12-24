@@ -1,0 +1,53 @@
+{
+ "job": "hard_regnety_016_g0",
+ "model": "regnety_016.tv2_in1k",
+ "seed": 0,
+ "finetune": {
+  "recall": {
+   "HIT": 0.8218623481781376,
+   "IDLE": 0.9938650306748467,
+   "MISS": 0.5585585585585585
+  },
+  "balanced_accuracy": 0.7914286458038476,
+  "accuracy_2025_weights": 0.8503001253478742,
+  "macro_f1": 0.7923254949292171,
+  "confusion": [
+   [
+    203,
+    2,
+    42
+   ],
+   [
+    0,
+    648,
+    4
+   ],
+   [
+    47,
+    2,
+    62
+   ]
+  ],
+  "ci95_balanced_accuracy": [
+   0.756,
+   0.834
+  ],
+  "per_fold": [
+   0.7876765654543432,
+   0.8285883380307338,
+   0.775409809122349
+  ],
+  "cast_auc": 0.8292734292734294,
+  "n_casts": 369,
+  "before_cast": {
+   "n": 374,
+   "idle_share": 1.0
+  },
+  "idle_keyframe": {
+   "n": 401,
+   "idle_share": 0.9950124688279302
+  },
+  "skipped_steps": 0
+ },
+ "time_s": 715
+}

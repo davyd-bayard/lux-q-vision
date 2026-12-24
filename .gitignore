@@ -1,0 +1,24 @@
+# weights and large arrays
+*.pt
+*.pth
+*.onnx
+*.safetensors
+img_*.npy
+feat_*.npy
+frames.npy
+*.npz
+# recordings, clips, dataset
+games/
+dataset/
+cache/
+*.mp4
+*.mkv
+# environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
