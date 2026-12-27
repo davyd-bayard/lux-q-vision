@@ -94,3 +94,51 @@ q070): excluded, as in the training games.
 moments. A model may learn "fight on screen" instead of "Q on screen". For the first two models, a variant is added where
 the `before_cast` frames of the training games are learned as IDLE: cross-validation (`hard`, 3 seeds) and final models
 (`finalhard`, 3 seeds). The main model of the p10 test remains the one **without** this variant. Both are published.
+
+---
+
+# Amendment 3: two more test games (p11, p12)
+
+*Written on 27 December 2026 at 21:50, before the two videos were cut, before any labelling and before any prediction.
+No image of these two games had been looked at; only file metadata was read (duration, bitrate, markers).
+Translation; the original has SHA-256 `9eea70dba8b0e58c4a5e23c1062feb2f78ac243ad3f2462910c00e8912f6df4f`.*
+
+## Why
+The safeguard of 13 December planned 2 or 3 new games. The test of 24 December had only one (p10: 18 misses, interval
+81-95). Two more games were played on 27 December. They complete the test, they do not replace it.
+
+## Data
+- p11 = recording of 27 December, 18:39 (1,567 s, 2.5 Mbit/s, 73 chapters).
+- p12 = recording of 27 December, 20:43 (2,489 s, **10 Mbit/s**, 116 chapters). The bitrate is four times that of every
+  other game. Same frame structure (I BBP, a key frame every 2 s). This encoding gap is known before the test: p12 is not
+  excluded for it, and the gap is reported with the result.
+- Never used to train or to choose. No retraining.
+
+## Models: the weights of 24 December, unchanged
+The same `final_*.pt` and `finalhard_*.pt` files as for p10 (hashes recorded before the test). Main: RegNetY-016, ensemble
+of seeds 0-1-2. Second: ResNet-50. Reference: EfficientNet-B0. The "hard negatives" variant is published apart. No
+threshold, no tuning.
+
+## Labels
+Same procedure as p10: detector (cast bar, ROOTED text), thresholds unchanged; `to_check` clips read by two agents
+separately, following the labelling guide, without knowing the predictions; a third one settles the disagreements;
+`ambiguous` clips and clips without a cast time are excluded and counted. Labels frozen (hashes) before the first
+prediction.
+
+## Frames
+Same code as for p10 (same ffmpeg route, alignment on P frames, IDLE on key frames kept apart, JPEG quality 95).
+
+## Indicators, decided now
+1. **Main: balanced accuracy of RegNetY (ensemble) on p11 + p12 together**, the two games nobody has seen yet. 95 %
+   interval: bootstrap over clips (HIT, MISS) and blocks of 5 IDLE frames, inside the games.
+2. **The three test games together (p10 + p11 + p12)**: same computation. This is the figure of the complete test. p10
+   enters with its predictions of 24 December, nothing recomputed.
+3. Each game alone, with its counts. With three games the spread between games cannot be estimated by bootstrap: the three
+   values are given.
+4. As for p10: recalls, confusion, each seed, cast AUC, `before_cast` frames, IDLE on key frames, champion and minion hits
+   apart. Same figures for ResNet-50, B0 and the variants.
+
+## What will be written
+All the figures above, whatever they are, including if they are lower than the 88.4 % of p10. The 88.4 % of p10 stays
+quoted as it is. The headline figure becomes that of the three games together, with the three per-game values next to it.
+If p12 departs clearly, the bitrate gap is given as a possible explanation, not as an excuse.

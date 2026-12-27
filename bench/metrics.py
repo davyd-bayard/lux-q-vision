@@ -78,14 +78,15 @@ def report(meta, proba, y_test):
 
 
 def holdout_report(meta, P):
-    """Held-out game. P: one probability array per seed. The ensemble is their mean.
+    """Held-out game, or several held-out games pooled. P: one probability array per seed. The ensemble is their mean.
 
-    CI: bootstrap over clips (HIT, MISS) and over blocks of 5 consecutive IDLE frames. It describes the uncertainty
-    INSIDE this one game, not between games.
+    CI: bootstrap over clips (HIT, MISS) and over blocks of 5 consecutive IDLE frames, inside each game. It describes
+    the uncertainty INSIDE the games given, not between games.
     """
     y = np.array([{"impact": 0, "idle": 1, "miss": 2}.get(m["role"], -1) for m in meta])
     s = y >= 0
-    grp = np.array([m["clip"] if not m["role"].startswith("idle") else f"idle{int(m['clip'][1:4]) // 5}" for m in meta])
+    grp = np.array([f"{m['game']}/" + (m["clip"] if not m["role"].startswith("idle") else f"idle{int(m['clip'][1:4]) // 5}")
+                    for m in meta])
     E = np.mean(P, 0)
     r = metrics(y[s], E[s].argmax(1))
     rng, vals = np.random.default_rng(0), []

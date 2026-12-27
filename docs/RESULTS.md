@@ -14,6 +14,7 @@ intervals. Figures come from the JSON files and probability arrays in `results/`
 | 6 | 13-19 Dec | Which backbone? | Swin-T 83.1 %, RegNetY 82.2 %, a tie (colour leak) |
 | 7 | 24 Dec | Check before the final test | The colour leak is found; everything is run again: RegNetY 78.2 % |
 | 8 | 24 Dec | Single test on a tenth game | RegNetY 88.4 % [81-95], ResNet-50 82.9 %, EfficientNet-B0 59.5 % |
+| 9 | 27 Dec | Two more held-out games, same weights | RegNetY 88.6 % [82-94] on the two; 88.5 % [84-93] on the three |
 
 ## Step 1. The 81 % that did not reproduce
 
@@ -175,8 +176,8 @@ influential square is in the scene for 206 frames, on the spell bar for 71, over
 | RegNetY-1.6GF | 78.2 +- 3.0 | 79.1 +- 1.0 | 95.0 / 99.8 % |
 | ResNet-50 | 73.0 +- 1.8 | 76.0 +- 0.9 | 96.5 / 99.9 % |
 
-Difference between ensembles: RegNetY +0.3 [-1.9; +3.1], ResNet-50 +3.5 [0.0; +5.7]. On the held-out game below, this variant
-is 3 points lower for RegNetY (34 hits found instead of 38). Harmless rather than free.
+Difference between ensembles: RegNetY +0.3 [-1.9; +3.1], ResNet-50 +3.5 [0.0; +5.7]. On the held-out games below, this variant
+is 2 to 3 points lower for RegNetY (96 hits found instead of 106 over three games). Harmless rather than free.
 
 ### Single test on game p10
 Ensembles of 3 seeds trained on the 9 games, one pass (protocol: [PROTOCOL.md](PROTOCOL.md)). 43 HIT, 18 MISS, 111 IDLE.
@@ -193,6 +194,43 @@ The score is above the cross-validation (79.6 %). With 18 misses, one image is w
 nothing about other games. The final models also trained on 9 games instead of 6. The order of RegNetY and ResNet-50 is not
 established by this test: they differ on 9 frames of 172 (RegNetY alone right on 5, ResNet-50 alone on 4).
 Of the 71 clips, 8 have no cast and 2 no known cast time, none is ambiguous: 61 are scored.
+
+### Two more held-out games, p11 and p12 (27 December)
+The plan of 13 December asked for two or three test games; only one had been played by 24 December. Two more were
+played on 27 December. Amendment 3 of [PROTOCOL.md](PROTOCOL.md) was written before the videos were cut: same weights, no
+retraining, same labelling procedure, main figure = RegNetY ensemble on p11 + p12, then the three games pooled. The score of
+p10 was already known when they were played. Saved probabilities: `results/holdout/`; report: `bench/holdout_three_games.py`.
+
+| Model | p11 + p12 (main) | p10 + p11 + p12 | p10 / p11 / p12 | HIT / MISS / IDLE found, 3 games | Cast AUC, 3 games | `before_cast` called IDLE |
+|---|---|---|---|---|---|---|
+| **RegNetY-1.6GF (main)** | **88.6** [82.0-94.3] | **88.5** [83.8-92.8] | 88.4 / 90.5 / 88.1 | 106 / 33 / 299 | 0.895 | 161 of 163 |
+| ResNet-50 (second) | 82.2 [75.1-89.2] | 82.5 [77.3-87.8] | 82.9 / 83.7 / 80.7 | 113 / 23 / 299 | 0.898 | 160 of 163 |
+| EfficientNet-B0 (reference) | 71.2 [63.8-78.3] | 66.9 [61.1-72.9] | 59.5 / 75.8 / 70.3 | 61 / 22 / 295 | 0.649 | 154 of 163 |
+| RegNetY, hard negatives | 87.6 [81.5-92.9] | 86.7 [81.9-91.3] | 85.3 / 85.7 / 89.9 | 96 / 34 / 300 | 0.876 | 163 of 163 |
+| ResNet-50, hard negatives | 86.3 [79.5-92.7] | 85.6 [80.5-90.6] | 84.4 / 90.5 / 82.8 | 110 / 28 / 299 | 0.883 | 163 of 163 |
+
+Three games: 121 HIT, 42 MISS, 301 IDLE. p11: 28 / 12 / 81. p12: 50 / 12 / 109. Intervals: bootstrap over clips and blocks
+of 5 IDLE frames inside the games given; they say nothing about other games or other players.
+
+- **The first game was not a lucky draw.** The two new games give the same score as p10, each within 2.5 points.
+- **Still above cross-validation (79.6 %).** Two likely reasons. The final models trained on 9 games instead of 6. And the
+  test leaves out unclear casts (see labels below), where the training games had them settled by the author, mostly as
+  misses. The test is a little easier.
+- **Order of the finalists.** RegNetY minus ResNet-50 on the three games: +6.0 points [0.8; 11.4] (paired bootstrap, not
+  planned in the protocol). They differ on 27 frames of 464. Hard negatives: -1.9 [-6.0; +2.3] for RegNetY (96 hits found
+  instead of 106, 34 misses instead of 33), +3.1 for ResNet-50.
+- **Champion hits are the remaining weak spot on HIT.** RegNetY finds 46 champion hits of 56 and 60 minion or monster hits
+  of 65; 9 of the 10 missed champion hits are called MISS.
+- **Bitrate.** p12 was recorded at 10 Mbit/s, all other games at 2.5 Mbit/s (same frame structure). Known before the test,
+  not excluded. RegNetY scores 88.1 % on it.
+
+Labels of p11 and p12, made before any prediction. p11: 56 clips; the detector settles 28 (15 champion hits, 13 without
+cast); two agents read the other 28 separately and agree on 26; the third settles 2. p12: 93 clips; detector 38 (15 and
+23); agents agree on 49 of 55; the third settles 6. The 8 disagreements are all "miss" against "ambiguous": the third agent,
+with a denser contact sheet, says miss 3 times and ambiguous 5 times. 11 casts are left out as ambiguous (3 in p11, 8 in
+p12): the projectile leaves the screen, the target is hidden, or the cast falls at the very end of the clip.
+Scored casts: 40 in p11, 62 in p12. Not reviewed by the author yet. One practical note: two agents shared a temporary
+folder for an image cropping script and one overwrote the other's; that script holds no verdict.
 
 ## Known data issues
 

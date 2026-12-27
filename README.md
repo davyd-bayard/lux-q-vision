@@ -7,35 +7,38 @@ Did Lux's Q hit? This project classifies single League of Legends screenshots in
 - **IDLE**: no Q on screen.
 
 It starts from a 2025 notebook on practice tool images and ends with a benchmark of 11 pretrained vision
-models on 9 real games, validated by whole games, plus a tenth game kept for a single blind test. A good part of the
+models on 9 real games, validated by whole games, plus 3 more games kept for a blind test, each predicted once. A good part of the
 work was finding out which numbers could not be trusted.
 
-**Status, 24 December 2026.** A colour leak was found in the first version of the dataset (see
-[The bug I found](#the-bug-i-found)). The dataset was rebuilt, the whole benchmark was run again, and the held-out game was
-predicted once.
+**Status, 27 December 2026.** A colour leak was found in the first version of the dataset (see
+[The bug I found](#the-bug-i-found)). The dataset was rebuilt, the whole benchmark was run again, and a held-out game was
+predicted once on 24 December. Two more held-out games were played and predicted on 27 December, with the same weights.
 
 ## Results
 
 Balanced accuracy = mean of the recalls of HIT, IDLE and MISS (chance = 33.3 %).
 
-| Corrected dataset | Cross-validation, 9 games | Held-out game p10 | Interface masked |
+| Corrected dataset | Cross-validation, 9 games | 3 held-out games (p10 / p11 / p12) | Interface masked |
 |---|---|---|---|
-| RegNetY-1.6GF (main model, chosen by rule) | 78.2 % +- 3.0 (ensemble 79.6 [78.0-81.2]) | **88.4 %** [81-95] | 71.8 % +- 0.9 |
-| ResNet-50 (second) | 73.0 % +- 1.8 (ensemble 74.0 [69.0-79.3]) | 82.9 % [75-91] | 62.6 % +- 0.7 |
+| RegNetY-1.6GF (main model, chosen by rule) | 78.2 % +- 3.0 (ensemble 79.6 [78.0-81.2]) | **88.5 %** [84-93] (88.4 / 90.5 / 88.1) | 71.8 % +- 0.9 |
+| ResNet-50 (second) | 73.0 % +- 1.8 (ensemble 74.0 [69.0-79.3]) | 82.5 % [77-88] (82.9 / 83.7 / 80.7) | 62.6 % +- 0.7 |
 | ConvNeXt-T (third) | 70.7 % +- 2.1 (ensemble 73.2 [62.8-82.6]) | not planned | not planned |
-| EfficientNet-B0 (reference) | 56.5 % +- 3.7 (ensemble 57.0 [50.4-64.0]) | 59.5 % [50-68] | not planned |
+| EfficientNet-B0 (reference) | 56.5 % +- 3.7 (ensemble 57.0 [50.4-64.0]) | 66.9 % [61-73] (59.5 / 75.8 / 70.3) | not planned |
 
 Mean +- standard deviation over 3 training seeds. The held-out column is the 3-seed ensemble trained on the 9 games, to be
 compared with the ensemble in brackets; its
-interval describes that single game (43 HIT, 18 MISS, 111 IDLE), not other games. **About 80 % is the figure to expect on a
-new game, not 88 %.** RegNetY leads ResNet-50 by 5.6 points in cross-validation [1.1-9.5], a probable lead. The held-out
-game does not settle their order: the two ensembles differ on 9 of its 172 frames. MISS stays the weak class: 51 % recall in
-cross-validation for the best model.
+interval describes those three games (121 HIT, 42 MISS, 301 IDLE), not other games. The first game (p10) gave 88.4 %
+[81-95] on 24 December; the two games added on 27 December give 88.6 % [82-94] together. The held-out score is above
+cross-validation for two likely reasons: the final models trained on 9 games instead of 6, and the test leaves out 11 casts
+whose ending nobody could see, where the training games had such cases settled by the author, mostly as misses. **Expect
+between 80 % and 88 % on a new game of the same player.** RegNetY leads ResNet-50 by 5.6 points in cross-validation
+[1.1-9.5] and by 6.0 points on the three held-out games [0.8-11.4] (the second comparison was not planned). MISS stays the
+weak class in cross-validation (51 % recall for the best model); on the held-out games RegNetY finds 33 misses of 42.
 
 Control: share of the frames taken one second before the cast that are called IDLE, as they should be: 95 % for RegNetY,
 97 % for ResNet-50 (cross-validation, mean of 3 seeds), and 99.8 % for RegNetY once such frames are added to the training set.
-Adding them changes the RegNetY score by less than the noise in cross-validation (79.1 %), and gives 85.3 % instead of 88.4 %
-on the held-out game.
+Adding them changes the RegNetY score by less than the noise in cross-validation (79.1 %), and gives 86.7 % instead of 88.5 %
+on the three held-out games.
 
 Without the interface, RegNetY confuses casts with quiet moments more often (MISS recall falls from 51 to 44 %), but ranks
 hits above misses as well as before (AUC per cast 0.84 in both cases): the interface mostly tells that a Q was cast, not
@@ -94,7 +97,8 @@ frames 2 % of the time. Its effect was not proven, but the new dataset removes t
    recipe.
 5. **Validation.** 3 folds of 3 whole games. Intervals resample games, not frames. The best models get 3 seeds.
 6. **Final test.** One pass on game p10, with a [protocol](docs/PROTOCOL.md) written before looking at it and amended twice
-   (the bug above) before any prediction on it.
+   (the bug above) before any prediction on it. A third amendment, written before the videos were cut, adds games p11 and
+   p12: same weights, one pass each.
 
 | Folder | Content |
 |---|---|
