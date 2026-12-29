@@ -158,10 +158,10 @@ sample because it displays player names above the champions.
 
 ## AI assistance
 
-The code, part of the labels and the documents were produced with the help of AI agents (Claude, by Anthropic). The author
-defined the project, played and recorded the games, settled the ambiguous labels and checked a sample of the others.
-The work of the agents was only partly checked by hand. The colour leak was found by an agent while preparing this
-repository.
+I designed the project, played and recorded the games, settled the ambiguous labels and checked a sample of the others.
+AI agents (Claude, by Anthropic) wrote much of the code, made part of the labels, including those of the three test games,
+searched the literature, and helped me draft and review the articles of the series. Their work was only partly checked by
+hand. The colour leak was found by an agent while preparing this repository.
 
 ## Licence and disclaimer
 
