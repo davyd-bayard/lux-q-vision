@@ -15,14 +15,15 @@ V1 = {"swin_tiny_patch4_window7_224": ([0.8628, 0.8086, 0.8216], 0.851), "regnet
 
 
 def score(p, meta=V1_META):
-    y = make_labels(meta)[1]; s = y >= 0
+    y = make_labels(meta)[1]
+    s = y >= 0
     return balanced_accuracy(y[s], p[s].argmax(1))
 
 
 def test_v1_leaky_benchmark():
     for name, (seeds, ensemble) in V1.items():
         P = [np.load(RES / "v1_leaky" / f"{name}_g{s}_proba_finetune.npy").astype(float) for s in range(3)]
-        d = 4 if name != "convnext_tiny" else 3
+        d = 4 if name != "convnext_tiny" else 3                 # ConvNeXt is written with 3 decimals above
         assert [round(score(p), d) for p in P] == seeds, name
         assert round(score(np.mean(P, 0)), 3) == ensemble, name
 

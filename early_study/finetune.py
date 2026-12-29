@@ -101,9 +101,10 @@ def gradcam(m, X, i, target=None):
     if a.ndim == 3:  # ViT: tokens -> grid
         npre = getattr(m.net, "num_prefix_tokens", 1)
         a, g = a[:, npre:], g[:, npre:]
-        H, W = x.shape[2] // 14, x.shape[3] // 14
+        H, W = x.shape[2] // 14, x.shape[3] // 14          # 14-pixel patches (DINOv2)
         a = a.reshape(1, H, W, -1).permute(0, 3, 1, 2)
         g = g.reshape(1, H, W, -1).permute(0, 3, 1, 2)
+    # Grad-CAM: each channel weighted by its mean gradient, summed, negative part cut, then scaled to [0, 1]
     cam = Fnn.relu((g.mean((2, 3), keepdim=True) * a).sum(1))[0]
     cam = cam / (cam.max() + 1e-8)
     return cam.cpu().numpy(), c
@@ -127,8 +128,13 @@ def gradcam_sheet(m, X, y, names, idx, proba, file):
         cam = np.asarray(Image.fromarray((cam * 255).astype(np.uint8)).resize((img.shape[1], img.shape[0]), Image.BILINEAR)) / 255.0
         p = proba[list(idx).index(i)]
         title = f"{names[i]} | true {he.CLASSES[y[i]]} -> predicted {he.CLASSES[c]} ({p[c]:.0%})"
-        axes[r, 0].imshow(img); axes[r, 0].set_title(title, fontsize=9); axes[r, 0].axis("off")
-        axes[r, 1].imshow(img); axes[r, 1].imshow(cam, cmap="jet", alpha=0.45); axes[r, 1].set_title("Grad-CAM", fontsize=9); axes[r, 1].axis("off")
+        axes[r, 0].imshow(img)
+        axes[r, 0].set_title(title, fontsize=9)
+        axes[r, 0].axis("off")
+        axes[r, 1].imshow(img)
+        axes[r, 1].imshow(cam, cmap="jet", alpha=0.45)
+        axes[r, 1].set_title("Grad-CAM", fontsize=9)
+        axes[r, 1].axis("off")
     fig.tight_layout()
     fig.savefig(file, dpi=70)
     plt.close(fig)

@@ -30,13 +30,14 @@ def main():
                 e.update(verdict=a["auto"], source="auto", confidence="high", impact_clip=a["rooted_clip"])
             elif clip in agent:
                 r = agent[clip]
+                # the agent counts from the first frame of its sheet: same origin as contact_sheets.tight()
                 t0 = a["cast_clip"] if a["cast_clip"] is not None else a["presses_clip"][0]
                 e.update(verdict=r["verdict"], source="agent", confidence=r.get("confidence"), note=r.get("note"),
                          impact_clip=None if r.get("impact_s") is None else round(t0 + float(r["impact_s"]), 3))
             else:
                 e.update(verdict=None, source=None, confidence=None)
                 missing.append(f"{d.name}/{clip}")
-            if clip in author:
+            if clip in author:                  # the author's verdict replaces the other one, which is kept aside
                 v = author[clip]
                 e["verdict_before_author"] = e["verdict"]
                 e.update(verdict=v["verdict"], source="author", confidence="high")

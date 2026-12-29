@@ -17,7 +17,11 @@ from PIL import Image
 
 SAMPLE = Path(__file__).resolve().parent.parent / "sample"
 SEED, PER_CLASS = 2026, 16
-MASKS = ((155, 252, 0, 156), (0, 12, 0, 448), (0, 40, 0, 120), (80, 155, 0, 48))      # y0, y1, x0, x1 (448x252)
+# y0, y1, x0, x1 on the 448x252 frames
+MASKS = ((155, 252, 0, 156),      # chat
+         (0, 12, 0, 448),         # top band
+         (0, 40, 0, 120),         # target panel and notifications, top left
+         (80, 155, 0, 48))        # voice overlay, left edge
 EXCLUDED_GAMES = {"p01"}          # recorded with the player names displayed above the champions
 REJECTED = {1832, 1969, 2134, 2188, 2899, 3151, 3159, 3563, 3593, 3680, 3689, 4369}
 
@@ -34,6 +38,7 @@ def main():
                  for g in games}
         order = [str(g) for g in rng.permutation(games)]
         picked = []
+        # NB: this loop never ends if the pools run dry before PER_CLASS frames are found. It did not happen here.
         while len(picked) < PER_CLASS:              # round robin over the games
             for g in order:
                 pools[g] = [i for i in pools[g] if i not in REJECTED]

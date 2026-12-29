@@ -50,8 +50,11 @@ def model_summary(meta, y_test, runs, probas):
 
 
 def paired_difference(meta, y_test, EA, EB, n=4000):
+    """Balanced accuracy of A minus that of B, with a bootstrap over whole games (the same draw for both models)."""
     g = np.array([m["game"] for m in meta])
-    s = y_test >= 0; y = y_test[s]; pa, pb, gg = EA[s].argmax(1), EB[s].argmax(1), g[s]
+    s = y_test >= 0
+    y = y_test[s]
+    pa, pb, gg = EA[s].argmax(1), EB[s].argmax(1), g[s]
     rng, games, d = np.random.default_rng(0), np.unique(gg), []
     for _ in range(n):
         idx = np.concatenate([np.where(gg == k)[0] for k in rng.choice(games, len(games))])
@@ -105,13 +108,14 @@ def benchmark(folder, meta):
         o, ens[name] = model_summary(meta, y_test, [r["finetune"] for r, _, _ in rs], [p for _, p, _ in rs])
         o = {"seeds": [r["seed"] for r, _, _ in rs]} | o
         if "params_M" in rs[0][0]:
-            o["latency_ms"] = [r["latency_ms"] for r, _, _ in rs if "latency_ms" in r]; o["params_M"] = rs[0][0]["params_M"]
+            o["latency_ms"] = [r["latency_ms"] for r, _, _ in rs if "latency_ms" in r]
+            o["params_M"] = rs[0][0]["params_M"]
         for _, _, pp in rs:
             if pp is not None:
                 o["probe"] = report(meta, pp, y_test)["balanced_accuracy"]
         o["hit_recall_by_target"] = hit_recall_by_target(meta, ens[name])
         out[name] = o
-    out = dict(sorted(out.items(), key=lambda kv: (-len(kv[1]["seeds"]), -kv[1]["mean"])))
+    out = dict(sorted(out.items(), key=lambda kv: (-len(kv[1]["seeds"]), -kv[1]["mean"])))      # 3-seed models first
     for name, o in out.items():
         show(name, o)
     if any("probe" in o for o in out.values()):
@@ -141,7 +145,8 @@ def summarize_v1():
     print("\nEarlier steps, same test frames")
     for key in ("step4_2025_model", "step5_finetuned_b0"):
         p = np.load(RESULTS / "early" / f"{key}_proba.npy")
-        r = report(meta, p, y_test); r["hit_recall_by_target"] = hit_recall_by_target(meta, p)
+        r = report(meta, p, y_test)
+        r["hit_recall_by_target"] = hit_recall_by_target(meta, p)
         out["early"][key] = r
         print(f"  {key:20s} balanced {100 * r['balanced_accuracy']:.1f} {r['ci95_balanced_accuracy']}  "
               + "  ".join(f"{c} {100 * r['recall'][c]:.1f}" for c in CLASSES) + f"  AUC {r['cast_auc']:.3f}")
@@ -162,6 +167,7 @@ def summarize():
     print("\nHeld-out game p10")
     if (H / "meta_public.json").exists():
         hm = read(H / "meta_public.json")
+        # f.stem[6:] drops "proba_"
         out["holdout"] = {f.stem[6:]: holdout_report(hm, list(np.load(f))) for f in sorted(H.glob("proba_*.npy"))}
         print(json.dumps(out["holdout"], indent=1))
     else:
@@ -171,7 +177,8 @@ def summarize():
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--v1", action="store_true")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--v1", action="store_true")
     v1 = ap.parse_args().v1
     res = summarize_v1() if v1 else summarize()
     (RESULTS / ("v1_leaky" if v1 else "") / "summary.json").write_text(json.dumps(res, indent=1), encoding="utf-8")

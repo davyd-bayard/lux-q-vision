@@ -38,7 +38,8 @@ def raw_frame(clip, t):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--weights", nargs=3, required=True)
-    ap.add_argument("--hits", type=int, default=24, help="per fold"); ap.add_argument("--misses", type=int, default=16)
+    ap.add_argument("--hits", type=int, default=24, help="per fold")
+    ap.add_argument("--misses", type=int, default=16)
     a = ap.parse_args()
     torch.set_num_threads(2)
     meta = json.loads((REPO / "results" / "meta_public.json").read_text(encoding="utf-8"))
@@ -52,9 +53,10 @@ def main():
         raw = np.stack([jpeg(raw_frame(c, meta[i]["t"])) for c, i in zip(clips, idx)])
         jpg = np.stack([jpeg(frames_at(c, [meta[i]["t"]])[0]) for c, i in zip(clips, idx)])
         shift.append((jpg.astype(float) - raw).mean((1, 2)))
-        opposite = np.clip(2 * raw.astype(int) - jpg, 0, 255).astype(np.uint8)
+        opposite = np.clip(2 * raw.astype(int) - jpg, 0, 255).astype(np.uint8)         # raw - (jpg - raw)
         net, prep = create(REFERENCE, 3, "cpu", pretrained=False)
-        net.load_state_dict(torch.load(w, map_location="cpu", weights_only=True)); net.float()
+        net.load_state_dict(torch.load(w, map_location="cpu", weights_only=True))
+        net.float()
         P = [predict(net, prep, X, np.arange(len(X)), "cpu").argmax(1) for X in (raw, jpg, opposite)]
         rows += [{"game": meta[i]["game"], "clip": meta[i]["clip"], "t": meta[i]["t"], "truth": "HIT" if meta[i]["role"] == "impact" else "MISS"}
                  | {r: CLASSES[int(p[k])] for r, p in zip(ROUTES, P)} for k, i in enumerate(idx)]
@@ -63,7 +65,8 @@ def main():
     for name, sel in (("all", rows), ("HIT", [r for r in rows if r["truth"] == "HIT"]), ("MISS", [r for r in rows if r["truth"] == "MISS"])):
         out[name] = {"n": len(sel)} | {f"called_idle_{r}": sum(x[r] == "IDLE" for x in sel) for r in ROUTES}
     print(json.dumps(out, indent=1))
-    d = REPO / "results" / "colour_leak"; d.mkdir(parents=True, exist_ok=True)
+    d = REPO / "results" / "colour_leak"
+    d.mkdir(parents=True, exist_ok=True)
     (d / "test.json").write_text(json.dumps(out | {"rows": rows}, indent=1), encoding="utf-8")
 
 

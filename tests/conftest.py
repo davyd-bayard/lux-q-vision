@@ -1,3 +1,4 @@
+"""The scripts import each other by bare name (from data import ...): their folders go on the path."""
 import sys
 from pathlib import Path
 

@@ -54,7 +54,7 @@ def main():
     if a.game_start is None:
         a.game_start = float(t_key[in_game][0])
     if a.game_end is None:
-        a.game_end = float(t_key[in_game][-1]) + 2.0
+        a.game_end = float(t_key[in_game][-1]) + 2.0      # a keyframe stands for the 2 s that follow it
 
     def playing_at(t):
         """True if both keyframes around t are in game."""
@@ -69,6 +69,7 @@ def main():
                if c.get("tags", {}).get("title", "").startswith(MARKER_TITLES)]
     presses = [t for t in presses if a.game_start <= t <= a.game_end]
 
+    # presses less than GROUP seconds apart end up in the same clip
     groups = []
     for t in presses:
         if groups and t - groups[-1][-1] < GROUP:
@@ -106,7 +107,7 @@ def main():
             idle.append({"image": name, "t_video": round(t, 3)})
             t += IDLE_STEP
         else:
-            t += 0.5
+            t += 0.5                # out of game or too close to a press: try again half a second later
 
     manifest = {"source_video": Path(a.video).name, "duration": duration,
                 "game_start": a.game_start, "game_end": a.game_end,

@@ -19,6 +19,7 @@ import numpy as np
 
 from settings import FFMPEG
 
+# drawtext is picky about paths: forward slashes, and the colon of the drive letter escaped
 FONT = os.environ.get("SHEET_FONT", "C:/Windows/Fonts/arial.ttf").replace("\\", "/").replace(":", "\\:")
 N = 8
 
@@ -26,12 +27,14 @@ N = 8
 def sheet(clip, t0, t1, output, width=960):
     times = np.linspace(t0, t1, N)
     filters, inputs = [], []
+    # the clip is opened N times, each with its own seek; trim keeps the first frame decoded after it
     for i, t in enumerate(times):
         inputs += ["-ss", f"{t:.3f}", "-i", str(clip)]
         filters.append(f"[{i}:v]trim=end_frame=1,scale={width}:-1,"
                        f"drawtext=fontfile='{FONT}':text='+{t - t0:.2f}s':x=8:y=8:fontsize={width // 32}:"
                        f"fontcolor=yellow:box=1:boxcolor=black@0.7[v{i}]")
     stack = "".join(f"[v{i}]" for i in range(N))
+    # xstack wants the top-left corner of each tile as x_y: 2 columns, 16:9 tiles
     layout = "|".join(f"{(i % 2) * width}_{(i // 2) * (width * 9 // 16)}" for i in range(N))
     graph = ";".join(filters) + f";{stack}xstack=inputs={N}:layout={layout}[out]"
     subprocess.run([FFMPEG, "-v", "error", "-y", *inputs, "-filter_complex", graph, "-map", "[out]",
@@ -45,6 +48,7 @@ def wide(folder):
     (folder / "sheets").mkdir(exist_ok=True)
     for c in m["clips"]:
         a = c["presses_clip"]
+        # stop 0.05 s before the end of the clip, where there is still a frame to read
         t0, t1 = a[0], min(a[-1] + 2.2, c["end_video"] - c["start_video"] - 0.05)
         sheet(folder / "clips" / c["clip"], t0, t1, folder / "sheets" / c["clip"].replace(".mp4", ".jpg"))
     print(f"{len(m['clips'])} sheets in {folder / 'sheets'}")

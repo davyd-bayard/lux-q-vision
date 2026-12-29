@@ -15,7 +15,9 @@ REPO = Path(__file__).resolve().parent.parent
 def fake_game(tmp):
     """One 6 s video; a clip cut by stream copy at the 2 s key frame, as in cut_game.py; the same instant (1.7 s in the
     clip, 3.7 s in the video) used as an IDLE, a HIT (dated 10 ms off), a MISS and a before_cast frame."""
-    game = tmp / "p01_test"; (game / "clips").mkdir(parents=True); (game / "idle").mkdir()
+    game = tmp / "p01_test"
+    (game / "clips").mkdir(parents=True)
+    (game / "idle").mkdir()
     video = tmp / "video.mp4"
     subprocess.run([FFMPEG, "-v", "error", "-f", "lavfi", "-i", "testsrc2=size=640x360:rate=60:duration=6",
                     "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-colorspace", "bt709",
@@ -47,7 +49,8 @@ def test_same_instant_same_pixels_for_every_class(tmp_path):
 def test_frame_types():
     for i in range(6000):
         t = i / 1000
-        p = nearest_p_frame(t); f = round(p * 60)                  # frame number, pattern I BBP BBP ..., key frame every 120
+        p = nearest_p_frame(t)
+        f = round(p * 60)                  # frame number, pattern I BBP BBP ..., key frame every 120
         assert abs(p * 60 - f) < 1e-9 and f % 3 == 0 and f % 120 and not on_key_frame(p), t
         assert abs(p - t) <= 0.05 + 1e-9, t
     assert on_key_frame(30.0) and not on_key_frame(30.5) and not on_key_frame(31.0)

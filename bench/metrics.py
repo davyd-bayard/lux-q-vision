@@ -30,7 +30,7 @@ def game_ci(y, p, g, n=2000, seed=0):
     rng, games, v = np.random.default_rng(seed), np.unique(g), []
     for _ in range(n):
         idx = np.concatenate([np.where(g == k)[0] for k in rng.choice(games, len(games))])
-        if all((y[idx] == i).any() for i in range(3)):
+        if all((y[idx] == i).any() for i in range(3)):           # a draw that lacks one of the classes is dropped
             v.append(balanced_accuracy(y[idx], p[idx]))
     return [round(float(np.percentile(v, 2.5)), 3), round(float(np.percentile(v, 97.5)), 3)]
 
@@ -43,6 +43,7 @@ def cast_auc(meta, proba):
             k = (m["game"], m["clip"])
             seq[k][m["role"]] = i
             lab[k] = m["verdict"]
+    # only the casts whose 8 frames exist and were all predicted
     keys = [k for k in seq if len(seq[k]) == 8 and np.isfinite(proba[list(seq[k].values())]).all()]
     y = np.array([lab[k] != "miss" for k in keys], int)
     s = np.array([proba[list(seq[k].values()), 0].max() for k in keys])
@@ -85,13 +86,14 @@ def holdout_report(meta, P):
     """
     y = np.array([{"impact": 0, "idle": 1, "miss": 2}.get(m["role"], -1) for m in meta])
     s = y >= 0
+    # resampling unit: the clip for HIT and MISS; for IDLE, a block of 5 consecutive frames (file number // 5)
     grp = np.array([f"{m['game']}/" + (m["clip"] if not m["role"].startswith("idle") else f"idle{int(m['clip'][1:4]) // 5}")
                     for m in meta])
     E = np.mean(P, 0)
     r = metrics(y[s], E[s].argmax(1))
     rng, vals = np.random.default_rng(0), []
     G, ys, ps = grp[s], y[s], E[s].argmax(1)
-    parts = [np.unique(G[ys == i]) for i in range(3)]
+    parts = [np.unique(G[ys == i]) for i in range(3)]           # units of each class: resampled class by class
     rows = {k: np.where(G == k)[0] for k in np.unique(G)}
     for _ in range(4000):
         idx = np.concatenate([rows[k] for p in parts for k in rng.choice(p, len(p))])

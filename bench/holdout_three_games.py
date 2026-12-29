@@ -31,7 +31,8 @@ def main():
         data = {g: load(model, g) for g in GAMES}
         out[model] = {}
         for name, games in SETS:
-            meta = sum((data[g][0] for g in games), [])
+            meta = sum((data[g][0] for g in games), [])                # lists joined end to end
+            # saved arrays are (seed, frame, class): the games are joined along the frames
             r = out[model][name] = holdout_report(meta, np.concatenate([data[g][1] for g in games], 1))
             print(model, name, f"{100 * r['balanced_accuracy']:.1f}", r["ci95_within_game"], "n", r["n"], flush=True)
     (H / "three_games.json").write_text(json.dumps(out, indent=1), encoding="utf-8")

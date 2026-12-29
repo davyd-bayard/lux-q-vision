@@ -38,14 +38,18 @@ def test(work, weights):
     RESULTS.mkdir(parents=True, exist_ok=True)
     out, everything = {}, np.arange(len(meta))
     order = json.loads((RESULTS.parent / "cv" / "finalists.json").read_text(encoding="utf-8"))["order_3_seeds"][:2]
+    # main model, second one, then the reference (once, even if it is one of the first two); then the two variants
     runs = [("final", n) for n in dict.fromkeys(order + [REFERENCE])] + [("finalhard", n) for n in order]
     for mode, name in runs:
         short = f"{mode}_{name.split('.')[0]}"
         P = []
         for seed in range(3):
             net, prep = create(name, 3, "cuda")
-            net.load_state_dict(torch.load(weights / f"{short}_g{seed}.pt", weights_only=True)); net.float()
-            P.append(predict(net, prep, X, everything, "cuda")); del net; torch.cuda.empty_cache()
+            net.load_state_dict(torch.load(weights / f"{short}_g{seed}.pt", weights_only=True))
+            net.float()
+            P.append(predict(net, prep, X, everything, "cuda"))
+            del net
+            torch.cuda.empty_cache()
         np.save(RESULTS / f"proba_{short}.npy", np.stack(P))
         out[short] = holdout_report(meta, P)
         print(short, json.dumps(out[short]))

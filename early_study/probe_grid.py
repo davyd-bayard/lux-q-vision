@@ -110,7 +110,7 @@ def probes(n_rep):
     y, t, names = load_meta()
     g = he.bursts(t)
     b = he.blocks(t, g)
-    clf = lambda: make_pipeline(StandardScaler(), LogisticRegression(C=1.0, max_iter=5000))
+    clf = lambda: make_pipeline(StandardScaler(), LogisticRegression(C=1.0, max_iter=5000))     # a fresh one per fit
     rows = []
     for bb in BACKBONES:
         for res_name in RESOLUTIONS:
@@ -125,7 +125,9 @@ def probes(n_rep):
                         for tr, te in he.splits(proto, y, g, b, rep):
                             p[te] = clf().fit(F[tr], y[tr]).predict(F[te])
                         m = he.metrics(y, p)
-                        accs.append(m["accuracy"]); f1s.append(m["macro_f1"]); rmiss.append(m["recall"]["MISS"])
+                        accs.append(m["accuracy"])
+                        f1s.append(m["macro_f1"])
+                        rmiss.append(m["recall"]["MISS"])
                         if proto == "blocks":
                             row["blocks_ci95"] = he.bootstrap_ci(y, p, g)
                             row["blocks_recall"] = m["recall"]

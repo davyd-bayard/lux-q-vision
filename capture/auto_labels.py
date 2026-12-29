@@ -27,8 +27,8 @@ from settings import FFMPEG
 HERE = Path(__file__).resolve().parent
 TPL_BAR = cv2.imread(str(HERE / "text_templates" / "light_binding.png"), cv2.IMREAD_GRAYSCALE)
 TPL_ROOT = cv2.imread(str(HERE / "text_templates" / "rooted.png"), cv2.IMREAD_GRAYSCALE)
-FPS = 30
-W, H = 1920, 1080
+FPS = 30                                # decoding rate; the recordings are 60 fps, one frame out of two is enough here
+W, H = 1920, 1080                       # the only resolution recorded so far: every area below is in these pixels
 BAR_AREA = (740, 840, 840, 1080)        # y0, y1, x0, x1: search window of the cast bar
 ROOT_AREA_Y = 900                       # below this line: HUD, ignored
 RAW_ROOT_THRESHOLD = 0.65               # detection threshold kept in the cache
@@ -39,12 +39,13 @@ SIDES = ["enemy", "ally", "lux", "?"]
 
 
 def frames(clip):
+    """(time, BGR frame) for each decoded frame of the clip, read from an ffmpeg pipe."""
     p = subprocess.Popen([FFMPEG, "-v", "error", "-i", str(clip), "-vf", f"fps={FPS}",
                           "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
     i, n = 0, W * H * 3
     while True:
         buf = p.stdout.read(n)
-        if len(buf) < n:
+        if len(buf) < n:                # short read: end of the clip
             break
         yield i / FPS, np.frombuffer(buf, np.uint8).reshape(H, W, 3)
         i += 1
@@ -60,6 +61,7 @@ def badge(bgr, x, y):
 
 
 def side(bb, bg, br):
+    """Index in SIDES, from the median colour of the level badge (blue, green, red: OpenCV order)."""
     if br > 30 and br > 1.6 * bg and br > 1.6 * bb:
         return 0                                        # enemy
     if bb > br + 10:
@@ -73,6 +75,7 @@ def root_positions(gray, bgr):
     s = cv2.matchTemplate(gray[:ROOT_AREA_Y], TPL_ROOT, cv2.TM_CCOEFF_NORMED)
     ys, xs = np.where(s >= RAW_ROOT_THRESHOLD)
     pts = []
+    # best scores first; a match within 40 px across and 20 px down of one already kept is the same text
     for y, x in sorted(zip(ys, xs), key=lambda p: -s[p[0], p[1]]):
         if all(abs(x - p[0]) > 40 or abs(y - p[1]) > 20 for p in pts):
             pts.append((int(x), int(y), float(s[y, x]), *badge(bgr, int(x), int(y))))
@@ -94,7 +97,7 @@ def series(clip, cache):
 def classify(cache, presses):
     z = np.load(cache)
     t, bar, roots = z["t"], z["bar"], z["roots"]
-    t_min = presses[0] - 0.1
+    t_min = presses[0] - 0.1            # 0.1 s of slack on the marker time
     after = t >= t_min
     i = np.flatnonzero(after & (bar >= BAR_THRESHOLD))
     cast = float(t[i[0]]) if len(i) else None
@@ -108,11 +111,12 @@ def classify(cache, presses):
     r = roots[roots[:, 3] >= ROOT_THRESHOLD] if len(roots) else roots
     before = r[(r[:, 0] >= cast - 0.5) & (r[:, 0] <= cast)] if len(r) else r
     window = r[(r[:, 0] >= cast + HIT_WINDOW[0]) & (r[:, 0] <= cast + HIT_WINDOW[1])] if len(r) else r
+    # a ROOTED text that was already there in the half second before the cast (60 px around) is not due to this Q
     new = [p for p in window if all(abs(p[1] - a[1]) > 60 or abs(p[2] - a[2]) > 60 for a in before)]
     enemies = [p for p in new if side(*p[4:7]) == 0]
     res["rooted_others"] = sorted({SIDES[side(*p[4:7])] for p in new if side(*p[4:7]) != 0})
     if enemies:
-        p = min(enemies, key=lambda p: p[0])
+        p = min(enemies, key=lambda p: p[0])            # the earliest one dates the impact
         res.update(rooted_clip=round(float(p[0]), 3), rooted_pos=[int(p[1]), int(p[2])],
                    rooted_score=round(float(p[3]), 3))
     res["auto"] = "hit_champion" if res["rooted_clip"] is not None else "to_review"

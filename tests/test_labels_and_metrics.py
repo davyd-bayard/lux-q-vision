@@ -1,3 +1,4 @@
+"""Label rules and metrics, on a few made-up clips and on the published labels (results/meta_public.json)."""
 import json
 from pathlib import Path
 
@@ -10,6 +11,7 @@ META = json.loads((REPO / "results" / "meta_public.json").read_text(encoding="ut
 
 
 def clip(name, verdict, impact=None):
+    """Rows of one made-up cast at t = 1.0 s: 8 series frames, the impact or miss frame if any, the before_cast frame."""
     rows = [{"game": "p01", "clip": name, "verdict": verdict, "role": f"series_{0.2 * k:.1f}", "t": 1 + 0.2 * k} for k in range(8)]
     if impact:
         rows.append({"game": "p01", "clip": name, "verdict": verdict, "role": "impact", "t": impact})
@@ -38,7 +40,8 @@ def test_published_dataset():
 
 
 def test_metrics():
-    y = np.array([0, 0, 1, 1, 1, 2]); p = np.array([0, 2, 1, 1, 0, 2])
+    y = np.array([0, 0, 1, 1, 1, 2])
+    p = np.array([0, 2, 1, 1, 0, 2])
     r = metrics(y, p)
     assert r["recall"] == {"HIT": 0.5, "IDLE": 2 / 3, "MISS": 1.0}
     assert abs(r["balanced_accuracy"] - 13 / 18) < 1e-12 and balanced_accuracy(y, p) == r["balanced_accuracy"]
@@ -47,7 +50,9 @@ def test_metrics():
 
 def test_cast_auc_and_control():
     meta = clip("q1", "hit_champion", 1.5) + clip("q2", "miss")
-    P = np.full((len(meta), 3), 0.1); P[3, 0] = 0.9; P[-1, 1] = 0.8
+    P = np.full((len(meta), 3), 0.1)
+    P[3, 0] = 0.9
+    P[-1, 1] = 0.8
     assert cast_auc(meta, P) == (1.0, 2)
     assert control(meta, P, "before_cast") == [1, 2]
 
@@ -61,5 +66,6 @@ def test_holdout_report_runs():
 
 
 def test_hud_mask():
-    X = np.zeros((2, 252, 448, 3), np.uint8); M = mask_hud(X)
+    X = np.zeros((2, 252, 448, 3), np.uint8)
+    M = mask_hud(X)
     assert not X.any() and (M[:, 210, 200] == 114).all() and (M[:, 5] == 114).all() and not M[:, 100, 200].any()

@@ -25,18 +25,20 @@ def main():
     ap.add_argument("--weights", nargs="+", required=True)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     a = ap.parse_args()
+    # "*.[jp][pn]g" = .jpg and .png (and .jng, .ppg, which nobody has)
     files = [f for p in a.images for f in (sorted(p.glob("*.[jp][pn]g")) if p.is_dir() else [p])]
     X = np.stack([np.asarray(im if im.size == (W, H) else im.resize((W, H), Image.BICUBIC))
                   for im in (Image.open(f).convert("RGB") for f in files)])
     P = []
     for w in a.weights:
         net, prep = create(a.model, 3, a.device, pretrained=False)
-        net.load_state_dict(torch.load(w, map_location=a.device, weights_only=True)); net.float()
+        net.load_state_dict(torch.load(w, map_location=a.device, weights_only=True))
+        net.float()                     # the weights are stored in fp16
         P.append(predict(net, prep, X, np.arange(len(X)), a.device))
     proba = np.mean(P, 0)
     for f, p in zip(files, proba):
         print(f"{f.name:32s} {CLASSES[int(p.argmax())]:5s} " + "  ".join(f"{c} {v:.2f}" for c, v in zip(CLASSES, p)))
-    table = files[0].parent.parent / "labels.csv"
+    table = files[0].parent.parent / "labels.csv"           # sample/images/x.jpg -> sample/labels.csv
     if table.exists():
         truth = {r["file"]: r["label"] for r in csv.DictReader(table.open(encoding="utf-8"))}
         for i, c in enumerate(CLASSES):

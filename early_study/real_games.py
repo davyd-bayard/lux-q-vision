@@ -44,7 +44,8 @@ def build_frames():
     X, meta = [], []
     for d in sorted(p for p in GAMES.iterdir() if p.is_dir() and p.name[:3] in TRAINING_GAMES):
         x, m, _ = game_frames(d, d.name[:3])
-        X += x; meta += m
+        X += x
+        meta += m
         print(d.name, len(X), flush=True)
     np.save(CACHE / "img_448.npy", np.stack(X))
     (CACHE / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
@@ -63,7 +64,8 @@ def extract(X):
         for i in range(0, len(X), 8):
             x = torch.from_numpy(np.ascontiguousarray(X[i:i + 8])).to(dev).permute(0, 3, 1, 2).float() / 255.0
             fm = model.forward_features((x - mean) / std)
-            avg.append(fm.float().mean((2, 3)).cpu().numpy()); mx.append(fm.float().amax((2, 3)).cpu().numpy())
+            avg.append(fm.float().mean((2, 3)).cpu().numpy())
+            mx.append(fm.float().amax((2, 3)).cpu().numpy())
     return np.concatenate([np.concatenate(avg), np.concatenate(mx)], 1)
 
 
@@ -111,7 +113,8 @@ def evaluate():
 
 def analyse(meta, proba):
     pred = proba.argmax(1)
-    role = np.array([m["role"] for m in meta]); verdict = np.array([m["verdict"] for m in meta])
+    role = np.array([m["role"] for m in meta])
+    verdict = np.array([m["verdict"] for m in meta])
     game = np.array([m["game"] for m in meta])
     sel = np.isin(role, ["impact", "miss", "idle"])
     y = np.array([{"impact": 0, "idle": 1, "miss": 2}[r] for r in role[sel]])
@@ -142,7 +145,8 @@ def probe():
     from sklearn.preprocessing import StandardScaler
     from data import make_labels
     meta = json.loads((CACHE / "meta.json").read_text(encoding="utf-8"))
-    y = make_labels(meta)[1]; s = y >= 0
+    y = make_labels(meta)[1]
+    s = y >= 0
     F, y, g = np.load(CACHE / "feat_448_avgmax.npy")[s], y[s], np.array([m["game"] for m in meta])[s]
     p = np.full(len(y), -1)
     for k in np.unique(g):

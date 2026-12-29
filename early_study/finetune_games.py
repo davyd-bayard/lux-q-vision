@@ -24,7 +24,8 @@ BACKBONE = "efficientnet_b0.ra_in1k"
 def main():
     meta = json.loads((rg.CACHE / "meta.json").read_text(encoding="utf-8"))
     X = np.load(rg.CACHE / "img_448.npy")
-    role = np.array([m["role"] for m in meta]); verdict = np.array([m["verdict"] for m in meta])
+    role = np.array([m["role"] for m in meta])
+    verdict = np.array([m["verdict"] for m in meta])
     game = np.array([m["game"] for m in meta])
     y_train, y_test = make_labels(meta)
 
@@ -33,6 +34,7 @@ def main():
     for k, test in enumerate(FOLDS):
         in_test = np.isin(game, test)
         tr = np.where(~in_test & (y_train >= 0))[0]
+        # predicted: the test frames, plus the whole series of each cast (cast + 0 ... 1.4 s)
         q = np.where(in_test & (np.char.startswith(role, "series_") | (y_test >= 0)))[0]
         print(f"fold {k} test {test}: {len(tr)} training frames {np.bincount(y_train[tr], minlength=3)}", flush=True)
         m = ft.train(BACKBONE, X, y_train, tr, seed=0)

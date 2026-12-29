@@ -15,8 +15,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+# Three folds of three whole games, fixed before the first result on real games (early_study/finetune_games.py).
 FOLDS = [["p01", "p04", "p07"], ["p02", "p05", "p08"], ["p03", "p06", "p09"]]
-CLASSES = ["HIT", "IDLE", "MISS"]
+CLASSES = ["HIT", "IDLE", "MISS"]       # alphabetical, as in the 2025 notebook: an index means the same class everywhere
 
 
 def load(data):
@@ -59,6 +60,11 @@ def mask_hud(X):
     It does NOT cover the texts drawn in the scene ("ROOTED", damage numbers), nor the target panel (top left).
     """
     X = X.copy()
-    for y0, y1, x0, x1 in ((205, 252, 0, 448), (118, 252, 358, 448), (155, 252, 0, 156), (170, 252, 190, 258), (0, 10, 0, 448)):
-        X[:, y0:y1, x0:x1] = 114
+    for y0, y1, x0, x1 in (
+            (205, 252, 0, 448),         # HUD band at the bottom
+            (118, 252, 358, 448),       # minimap and team portraits
+            (155, 252, 0, 156),         # chat
+            (170, 252, 190, 258),       # cast bar
+            (0, 10, 0, 448)):           # top band
+        X[:, y0:y1, x0:x1] = 114        # flat mid gray
     return X

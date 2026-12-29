@@ -14,8 +14,9 @@ import numpy as np
 
 from cut_game import FFMPEG, keyframes
 
+# Bottom-right corner of a 1920x1080 recording (320x320 from x = 1590, y = 750), shrunk to 48x48 in gray.
 CORNER = "crop=320:320:1590:750,scale=48:48,format=gray"
-THRESHOLD = 0.5
+THRESHOLD = 0.5         # correlation with the median corner above which a keyframe counts as "in game"
 
 
 def minimap_score(video):
@@ -24,9 +25,10 @@ def minimap_score(video):
                           "-fps_mode", "passthrough", "-f", "rawvideo", "-"],
                          capture_output=True, check=True).stdout
     x = np.frombuffer(raw, np.uint8).reshape(-1, 48 * 48).astype(np.float32)
-    n = min(len(x), len(keys))
+    n = min(len(x), len(keys))                  # keep the common length of the two lists
     x, t = x[:n], np.array(keys[:n])
     ref = np.median(x, axis=0)
+    # Pearson correlation between each corner and the median one
     xc = x - x.mean(1, keepdims=True)
     rc = ref - ref.mean()
     s = (xc @ rc) / (np.linalg.norm(xc, axis=1) * np.linalg.norm(rc) + 1e-6)
@@ -41,11 +43,11 @@ def bounds(t, s, threshold=THRESHOLD):
         return None
     spans, start = [], idx[0]
     for a, b in zip(idx[:-1], idx[1:]):
-        if b - a > 4:
+        if b - a > 4:                   # more than 3 keyframes out of game in a row: the span stops here
             spans.append((start, a))
             start = b
     spans.append((start, idx[-1]))
-    d, f = max(spans, key=lambda p: t[p[1]] - t[p[0]])
+    d, f = max(spans, key=lambda p: t[p[1]] - t[p[0]])      # first and last keyframe of the longest span (in seconds)
     return float(t[d]), float(t[f])
 
 

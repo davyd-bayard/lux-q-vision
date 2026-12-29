@@ -13,6 +13,8 @@ GAMES = Path(os.environ.get("LUX_Q_GAMES", REPO / "games"))
 
 def _tool(name):
     folder = os.environ.get("FFMPEG_DIR")
+    # Reads as (which(name, folder) or name) if folder else (which(name) or name). When nothing is found the bare
+    # name is returned, so the failure shows up where the tool is called, with its name in the message.
     return shutil.which(name, path=folder) or name if folder else shutil.which(name) or name
 
 

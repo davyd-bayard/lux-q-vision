@@ -61,7 +61,7 @@ def convert(o):
         return {KEYS.get(k, VALUES.get(k, k)).replace("finaldur_", "finalhard_"): convert(v) for k, v in o.items()}
     if isinstance(o, list):
         return [convert(v) for v in o]
-    if isinstance(o, str):
+    if isinstance(o, str):              # values too: verdicts, roles (serie_0.4), job names (masque_..., dur_...)
         o = VALUES.get(o, o)
         return "series_" + o[6:] if o.startswith("serie_") else re.sub("^(final)?dur_", r"\1hard_", o.replace("masque_", "hudmask_"))
     return o

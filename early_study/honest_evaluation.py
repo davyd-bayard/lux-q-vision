@@ -93,7 +93,7 @@ def blocks(t, g):
     o = np.argsort(t)
     rank = np.empty(len(t))
     rank[o] = np.arange(len(t))
-    start = {gg: rank[g == gg].min() for gg in np.unique(g)}
+    start = {gg: rank[g == gg].min() for gg in np.unique(g)}        # a burst goes where its first image goes
     return np.array([int(start[gg] * N_BLOCKS / len(t)) for gg in g])
 
 
@@ -198,7 +198,8 @@ def quick(n_rep):
                 for tr, te in splits(proto, y, g, b, rep):
                     p[te] = clf().fit(F[tr], y[tr]).predict(F[te])
                 mm = metrics(y, p)
-                accs.append(mm["accuracy"]); f1s.append(mm["macro_f1"])
+                accs.append(mm["accuracy"])
+                f1s.append(mm["macro_f1"])
                 conf += np.array(mm["confusion"])
                 if first is None:
                     first = (p.copy(), mm)
