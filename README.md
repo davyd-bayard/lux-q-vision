@@ -14,6 +14,19 @@ work was finding out which numbers could not be trusted.
 [The bug I found](#the-bug-i-found)). The dataset was rebuilt, the whole benchmark was run again, and a held-out game was
 predicted once on 24 December. Two more held-out games were played and predicted on 27 December, with the same weights.
 
+<!-- series:start -->
+## The series
+
+The story of this project is told in four parts, published one at a time. Each part is added here when it comes out.
+
+| Part | Title | Read |
+|---|---|---|
+| 1 | My Model Scored 80%. In Real Games, It Did No Better Than Chance | [here](articles/part-1.md) · [Medium](https://medium.com/p/54bdb475a937) |
+| 2 | The 83% That Came From a Tint of Colour | to come |
+| 3 | 11 Vision Models, and the Small One Wins | to come |
+| 4 | Three Games the Model Had Never Seen | to come |
+<!-- series:end -->
+
 ## Results
 
 Balanced accuracy = mean of the recalls of HIT, IDLE and MISS (chance = 33.3 %).
